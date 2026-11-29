@@ -1,27 +1,42 @@
 /* ---------- Variables del tema ---------- */
 :root {
-  --color-madera: #6b3e26;
-  --color-madera-oscura: #3a2115;
-  --color-crema: #f7f1e3;
-  --color-fondo: #f4ecdb;
-  --color-superficie: #fffdf8;
-  --color-ambar: #e0a526;
-  --color-ambar-oscuro: #a8700d;
-  --color-texto: #2b1d14;
-  --color-texto-suave: #6b5a4e;
-  --color-borde: #e4d8c3;
-  --color-exito: #2f6b3c;
-  --color-exito-fondo: #e3f1e5;
-  --color-error: #a63a2a;
-  --color-error-fondo: #fbe6e2;
+  /* Superficies oscuras (cabecera y pie) */
+  --color-negro: #161616;
+  --color-negro-2: #242424;
+  --color-pizarra: #1c2733;
 
-  --fuente-titulos: 'Cinzel', Georgia, serif;
-  --fuente-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Acentos */
+  --color-ambar: #f9b233;
+  --color-ambar-suave: rgb(249 178 51 / 0.32);
+  --color-azul: #0036e8;
+  --color-azul-hover: #002bb8;
+  --color-naranja: #f05a28;
 
-  --radio: 14px;
-  --radio-sm: 8px;
-  --sombra: 0 2px 10px rgb(58 33 21 / 0.08);
-  --sombra-lg: 0 10px 24px rgb(58 33 21 / 0.16);
+  /* Texto */
+  --color-titulo: #172a35;
+  --color-texto: #444;
+  --color-texto-suave: #64808e;
+
+  /* Fondos y bordes */
+  --color-fondo: #fff;
+  --color-superficie: #fff;
+  --color-gris: #f4f6fa;
+  --color-borde: #e3e8f4;
+  --color-borde-suave: #eef1fd;
+  --color-chip: #f1f3f8;
+
+  /* Estados */
+  --color-exito: #1f7a3f;
+  --color-exito-fondo: #e5f5ea;
+  --color-error: #c0262d;
+  --color-error-fondo: #fdecec;
+
+  --fuente: 'Inter', 'Segoe UI', Roboto, -apple-system, system-ui, sans-serif;
+
+  --radio: 12px;
+  --radio-sm: 6px;
+  --sombra: 0 1px 1px rgb(0 0 0 / 0.04);
+  --sombra-lg: 0 10px 24px rgb(23 42 53 / 0.1);
 }
 
 /* ---------- Base ---------- */
@@ -37,9 +52,9 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--fuente-texto);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-family: var(--fuente);
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--color-texto);
   background: var(--color-fondo);
   -webkit-font-smoothing: antialiased;
@@ -48,7 +63,13 @@ body {
 h1,
 h2,
 h3 {
+  color: var(--color-titulo);
+  font-weight: 800;
   line-height: 1.2;
+}
+
+a {
+  color: var(--color-azul);
 }
 
 img {
@@ -85,79 +106,68 @@ img {
 
 .container {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding-inline: 1.25rem;
 }
 
 .seccion {
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 3rem;
 }
 
 .grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .grid-3 {
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-}
-
-.encabezado-pagina {
-  margin-bottom: 2rem;
-}
-
-.encabezado-pagina h1 {
-  margin: 0 0 0.25rem;
-  font-family: var(--fuente-titulos);
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  color: var(--color-madera);
-}
-
-.encabezado-pagina p {
-  margin: 0;
-  color: var(--color-texto-suave);
-  font-size: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 }
 
 .titulo-seccion {
   margin: 0 0 1rem;
-  font-family: var(--fuente-titulos);
-  font-size: 1.3rem;
-  color: var(--color-madera);
+  font-size: 1.15rem;
 }
 
 /* ---------- Tarjetas ---------- */
 .card {
   padding: 1.5rem;
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--color-borde-suave);
   border-radius: var(--radio);
   background: var(--color-superficie);
   box-shadow: var(--sombra);
 }
 
-/* ---------- Botones ---------- */
+.card-gris {
+  border-color: var(--color-borde);
+  background: var(--color-gris);
+}
+
+/* ---------- Botones (píldora) ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 44px;
-  padding: 0.6rem 1.2rem;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio-sm);
+  min-height: 42px;
+  padding: 0.6rem 1.3rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 9999px;
   background: var(--color-superficie);
-  color: var(--color-texto);
+  color: var(--color-titulo);
   font: inherit;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.1s;
 }
 
 .btn:hover:not(:disabled) {
-  border-color: var(--color-madera);
+  border-color: var(--color-titulo);
 }
 
 .btn:active:not(:disabled) {
@@ -165,30 +175,51 @@ img {
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .btn-primario {
-  border-color: var(--color-ambar);
-  background: var(--color-ambar);
-  color: var(--color-madera-oscura);
+  border-color: var(--color-azul);
+  background: var(--color-azul);
+  color: #fff;
 }
 
 .btn-primario:hover:not(:disabled) {
-  border-color: var(--color-ambar-oscuro);
-  background: #eab43f;
+  border-color: var(--color-azul-hover);
+  background: var(--color-azul-hover);
 }
 
-.btn-secundario-claro {
-  border-color: var(--color-crema);
-  background: transparent;
-  color: var(--color-crema);
+.btn-acento {
+  border-color: var(--color-ambar);
+  background: var(--color-ambar);
+  color: var(--color-negro);
 }
 
-.btn-secundario-claro:hover:not(:disabled) {
-  border-color: var(--color-crema);
-  background: rgb(247 241 227 / 0.12);
+.btn-acento:hover:not(:disabled) {
+  border-color: #e9a01c;
+  background: #e9a01c;
+}
+
+.btn-oscuro {
+  border-color: var(--color-ambar-suave);
+  background: var(--color-negro-2);
+  color: #fff;
+}
+
+.btn-oscuro:hover:not(:disabled) {
+  border-color: var(--color-ambar);
+}
+
+.btn-gris {
+  border-color: var(--color-chip);
+  background: var(--color-chip);
+  color: var(--color-texto);
+}
+
+.btn-gris:hover:not(:disabled) {
+  border-color: var(--color-borde);
+  background: var(--color-borde);
 }
 
 .btn-peligro {
@@ -214,42 +245,66 @@ img {
   margin-bottom: 1rem;
 }
 
-.campo label {
+.campo label,
+.etiqueta {
+  font-size: 0.9rem;
   font-weight: 700;
-  font-size: 0.92rem;
+  color: var(--color-texto-suave);
 }
 
 input,
 select {
   width: 100%;
   min-height: 44px;
-  padding: 0.55rem 0.8rem;
-  border: 2px solid var(--color-borde);
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-borde);
   border-radius: var(--radio-sm);
   background: #fff;
-  color: var(--color-texto);
+  color: var(--color-negro);
   font: inherit;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus,
 select:focus {
   outline: none;
   border-color: var(--color-ambar);
+  box-shadow: 0 0 0 3px rgb(249 178 51 / 0.25);
 }
 
-input[type='checkbox'] {
+input[type='checkbox'],
+input[type='radio'] {
   width: auto;
   min-height: auto;
+  accent-color: var(--color-azul);
 }
 
-/* ---------- Insignias ---------- */
+/* ---------- Chips e insignias ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: var(--color-chip);
+  color: var(--color-texto);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.chip strong {
+  color: var(--color-titulo);
+  font-weight: 700;
+}
+
 .badge {
   display: inline-block;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 800;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .badge-exito {
@@ -262,6 +317,11 @@ input[type='checkbox'] {
   color: var(--color-error);
 }
 
+.badge-oscuro {
+  background: var(--color-negro);
+  color: var(--color-ambar);
+}
+
 /* ---------- Alertas ---------- */
 .alert {
   display: flex;
@@ -269,20 +329,20 @@ input[type='checkbox'] {
   gap: 0.6rem;
   margin-bottom: 1rem;
   padding: 0.85rem 1rem;
+  border: 1px solid;
   border-radius: var(--radio-sm);
-  border-left: 5px solid;
-  font-weight: 600;
+  font-weight: 500;
   animation: aparecer 0.25s ease;
 }
 
 .alert-exito {
-  border-color: var(--color-exito);
+  border-color: #b9e2c6;
   background: var(--color-exito-fondo);
   color: var(--color-exito);
 }
 
 .alert-error {
-  border-color: var(--color-error);
+  border-color: #f5c2c4;
   background: var(--color-error-fondo);
   color: var(--color-error);
 }
@@ -311,7 +371,7 @@ input[type='checkbox'] {
 /* ---------- Estados ---------- */
 .cargando,
 .vacio {
-  padding: 2rem 1rem;
+  padding: 2.5rem 1rem;
   text-align: center;
   color: var(--color-texto-suave);
   font-weight: 600;

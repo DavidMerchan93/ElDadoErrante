@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
+import ScrollToTop from './components/ScrollToTop';
 import { UserProvider } from './context/UserContext';
 import Catalogo from './pages/Catalogo';
 import Home from './pages/Home';
@@ -23,6 +24,7 @@ function NoEncontrado() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <UserProvider>
         <div className="app">
           <Navbar />

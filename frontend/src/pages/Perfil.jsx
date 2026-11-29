@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import Alert from '../components/Alert';
+import PageHeader from '../components/PageHeader';
 import { UserContext } from '../context/UserContext';
 import { PUNTOS, RANGOS, calcularProgreso } from '../utils/rangos';
 import styles from './Perfil.module.css';
@@ -20,10 +21,10 @@ function Perfil() {
 
   return (
     <section className="container seccion">
-      <header className="encabezado-pagina">
-        <h1>Mi perfil</h1>
-        <p>Tu progreso como aventurero de El Dado Errante.</p>
-      </header>
+      <PageHeader icono="🏆" titulo="Mi perfil" migas="Mi perfil">
+        Tu progreso como aventurero de El Dado Errante: puntos acumulados, rango actual y lo que
+        te falta para subir de nivel.
+      </PageHeader>
 
       <Alert tipo="error">{error}</Alert>
 

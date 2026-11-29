@@ -1,16 +1,20 @@
 .categorias {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .titulo {
-  margin: 0 0 1rem;
-  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -1.5rem -1.5rem 1.25rem;
+  padding: 0.9rem 1.5rem;
   border-bottom: 2px solid var(--color-ambar);
-  font-family: var(--fuente-titulos);
-  font-size: 1.35rem;
-  color: var(--color-madera);
+  border-radius: var(--radio) var(--radio) 0 0;
+  background: var(--color-negro);
+  color: #fff;
+  font-size: 1.1rem;
 }
 
 .lista {
@@ -19,8 +23,18 @@
   padding: 0;
 }
 
+.item {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
 .item + .item {
-  margin-top: 1rem;
+  padding-top: 1rem;
 }
 
 .linea {
@@ -31,6 +45,7 @@
 
 .nombre {
   font-weight: 700;
+  color: var(--color-negro);
 }
 
 .puntos {
@@ -39,13 +54,15 @@
 }
 
 .precio {
+  padding: 0.1rem 0.6rem;
+  border-radius: 9999px;
+  background: var(--color-chip);
+  color: var(--color-negro);
   font-weight: 800;
-  color: var(--color-ambar-oscuro);
   white-space: nowrap;
 }
 
 .descripcion {
-  margin: 0.25rem 0 0;
-  font-size: 0.92rem;
-  color: var(--color-texto-suave);
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
 }

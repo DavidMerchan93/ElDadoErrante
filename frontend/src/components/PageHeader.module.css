@@ -1,0 +1,33 @@
+.migas {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--color-negro);
+}
+
+.migas a {
+  color: var(--color-negro);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  color: var(--color-azul);
+  text-decoration: underline;
+}
+
+.intro {
+  margin-bottom: 2rem;
+}
+
+.titulo {
+  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+}
+
+.texto {
+  margin: 0;
+  max-width: 75ch;
+  color: #4a5563;
+}

@@ -15,7 +15,7 @@
 
 .formulario {
   position: sticky;
-  top: 88px;
+  top: 1rem;
 }
 
 .fila {
@@ -32,8 +32,7 @@
   padding: 0 0.4rem;
   border-radius: 999px;
   background: var(--color-ambar);
-  color: var(--color-madera-oscura);
-  font-family: var(--fuente-texto);
+  color: var(--color-negro);
   font-size: 0.95rem;
   vertical-align: middle;
 }
@@ -51,14 +50,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-left: 5px solid var(--color-ambar);
+  border-left: 4px solid var(--color-ambar);
 }
 
 .cliente {
   margin: 0 0 0.25rem;
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--color-madera);
+  color: var(--color-titulo);
 }
 
 .detalle {

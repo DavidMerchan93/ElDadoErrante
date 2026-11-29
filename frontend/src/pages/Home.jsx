@@ -8,10 +8,19 @@ const HORARIOS = [
   { dias: 'Domingo y festivos', horas: '12:00 m. – 9:00 p. m.' },
 ];
 
+const CATEGORIAS = [
+  { icono: '🏰', nombre: 'Estrategia' },
+  { icono: '🤝', nombre: 'Cooperativo' },
+  { icono: '🎉', nombre: 'Party' },
+  { icono: '🚂', nombre: 'Familiar' },
+  { icono: '🔷', nombre: 'Abstracto' },
+  { icono: '🗡️', nombre: 'Rol' },
+];
+
 const DESTACADOS = [
   {
     icono: '🎲',
-    titulo: 'Más de 100 juegos',
+    titulo: 'Ludoteca de más de 100 juegos',
     texto: 'Estrategia, cooperativos, party games y clásicos familiares listos para tu mesa.',
     enlace: '/catalogo',
     accion: 'Ver catálogo',
@@ -36,43 +45,67 @@ function Home() {
   return (
     <>
       <section className={styles.hero}>
-        <div className="container">
-          <p className={styles.eyebrow}>Café · Juegos de mesa · Comunidad</p>
-          <h1 className={styles.titulo}>Bienvenido a El Dado Errante</h1>
-          <p className={styles.subtitulo}>
-            Un refugio para aventureros de mesa: elige un juego, pide un café y deja que los dados
-            decidan el resto.
-          </p>
-          <div className={styles.acciones}>
-            <Link to="/reservas" className="btn btn-primario">
-              Reservar una mesa
-            </Link>
-            <Link to="/catalogo" className="btn btn-secundario-claro">
-              Explorar juegos
-            </Link>
+        <div className={`container ${styles.heroInterior}`}>
+          <div>
+            <span className="badge badge-oscuro">Café · Juegos de mesa · Comunidad</span>
+            <h1 className={styles.titulo}>
+              Juega, comparte y <span>gana puntos</span> en El Dado Errante
+            </h1>
+            <p className={styles.subtitulo}>
+              Un refugio para aventureros de mesa: elige un juego de nuestra ludoteca, pide un café y
+              deja que los dados decidan el resto.
+            </p>
+            <div className={styles.acciones}>
+              <Link to="/reservas" className="btn btn-primario">
+                Reservar una mesa
+              </Link>
+              <Link to="/catalogo" className="btn btn-oscuro">
+                Explorar juegos ↗
+              </Link>
+            </div>
+          </div>
+          <div className={styles.dados} aria-hidden="true">
+            <span>🎲</span>
+            <span>♟️</span>
+            <span>🃏</span>
+            <span>☕</span>
           </div>
         </div>
       </section>
 
       <section className="container seccion">
-        <div className="grid grid-3">
+        <h2 className={styles.tituloSeccion}>Explora por categoría</h2>
+        <ul className={styles.categorias}>
+          {CATEGORIAS.map((c) => (
+            <li key={c.nombre}>
+              <Link to={`/catalogo?categoria=${encodeURIComponent(c.nombre)}`} className={styles.categoria}>
+                <span className={styles.categoriaIcono} aria-hidden="true">
+                  {c.icono}
+                </span>
+                {c.nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className={`grid grid-3 ${styles.destacados}`}>
           {DESTACADOS.map((d) => (
             <article key={d.titulo} className={`card ${styles.destacado}`}>
               <span className={styles.destacadoIcono} aria-hidden="true">
                 {d.icono}
               </span>
-              <h2 className={styles.destacadoTitulo}>{d.titulo}</h2>
+              <h3 className={styles.destacadoTitulo}>{d.titulo}</h3>
               <p>{d.texto}</p>
-              <Link to={d.enlace} className={styles.enlace}>
-                {d.accion} →
+              <Link to={d.enlace} className="btn btn-primario">
+                {d.accion}
               </Link>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="container seccion">
-        <div className={styles.info}>
+      <section className={styles.franjaInfo}>
+        <div className={`container ${styles.info}`}>
           <article className="card">
             <h2 className="titulo-seccion">🕰️ Horarios</h2>
             <table className={styles.tabla}>
@@ -96,25 +129,24 @@ function Home() {
               <br />
               Tel. (601) 555 0123
             </address>
-            <p>
-              A dos cuadras de la estación de TransMilenio Calle 45. Contamos con parqueadero para
-              bicicletas.
+            <p className={styles.nota}>
+              A dos cuadras de la estación de TransMilenio Calle 45. Parqueadero para bicicletas.
             </p>
           </article>
 
-          <article className={`card ${styles.gamificacion}`}>
+          <article className="card">
             <h2 className="titulo-seccion">🏆 Gana puntos</h2>
-            <p>Cada visita cuenta. Acumula puntos y sube de rango:</p>
-            <ul>
-              <li>
-                Reserva una mesa: <strong>+{PUNTOS.RESERVA} pts</strong>
+            <p className={styles.nota}>Cada visita cuenta. Acumula puntos y sube de rango:</p>
+            <ul className={styles.chips}>
+              <li className="chip">
+                📅 <strong>Reserva:</strong> +{PUNTOS.RESERVA} pts
               </li>
-              <li>
-                Suscríbete al boletín: <strong>+{PUNTOS.NEWSLETTER} pts</strong>
+              <li className="chip">
+                ✉️ <strong>Boletín:</strong> +{PUNTOS.NEWSLETTER} pts
               </li>
             </ul>
-            <Link to="/perfil" className={styles.enlace}>
-              Ver mi progreso →
+            <Link to="/perfil" className="btn btn-acento">
+              Ver mi progreso
             </Link>
           </article>
         </div>

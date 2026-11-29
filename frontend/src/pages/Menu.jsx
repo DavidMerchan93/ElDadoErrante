@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axiosClient, { obtenerMensajeError } from '../api/axiosClient';
 import Alert from '../components/Alert';
+import PageHeader from '../components/PageHeader';
 import styles from './Menu.module.css';
 
 const formatoPrecio = new Intl.NumberFormat('es-CO', {
@@ -44,10 +45,9 @@ function Menu() {
 
   return (
     <section className="container seccion">
-      <header className="encabezado-pagina">
-        <h1>Menú de la taberna</h1>
-        <p>Bebidas y bocados para acompañar cada partida.</p>
-      </header>
+      <PageHeader icono="☕" titulo="Menú de la taberna" migas="Menú">
+        Bebidas de especialidad, snacks para compartir y postres para acompañar cada partida.
+      </PageHeader>
 
       <Alert tipo="error">{error}</Alert>
 

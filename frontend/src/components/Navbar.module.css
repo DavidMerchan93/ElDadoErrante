@@ -1,146 +1,304 @@
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--color-madera);
-  color: var(--color-crema);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+  background: var(--color-negro);
+  color: #fff;
 }
 
-.nav {
-  display: flex;
+/* ---------- Nivel 1 ---------- */
+.superior {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 64px;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
 .marca {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--fuente-titulos);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-crema);
+  gap: 0.6rem;
+  color: #fff;
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .logo {
-  font-size: 1.6rem;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--color-ambar);
+  font-size: 1.7rem;
 }
 
-.menu {
+.marcaTexto {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.marcaTexto span {
+  color: var(--color-ambar);
+}
+
+.buscador {
   display: flex;
-  align-items: center;
-  gap: 1.25rem;
+  gap: 0.5rem;
+  max-width: 620px;
+  width: 100%;
+  justify-self: center;
 }
 
-.enlaces {
-  display: flex;
-  gap: 0.25rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.6rem 1.2rem;
+  border: 3px solid var(--color-ambar);
+  border-radius: 30px;
 }
 
-.enlace {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radio-sm);
-  color: var(--color-crema);
-  text-decoration: none;
-  font-weight: 600;
+.buscador input:focus {
+  box-shadow: 0 0 0 3px rgb(249 178 51 / 0.35);
+}
+
+.buscador button {
+  padding: 0 1.6rem;
+  border: none;
+  border-radius: 30px;
+  background: var(--color-azul);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
   transition: background 0.2s;
 }
 
-.enlace:hover {
-  background: rgb(255 255 255 / 0.1);
+.buscador button:hover {
+  background: var(--color-azul-hover);
 }
 
-.activo {
-  background: var(--color-ambar);
-  color: var(--color-madera-oscura);
-}
-
-.activo:hover {
-  background: var(--color-ambar);
-}
-
-.badge {
+.acciones {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
-  border: 2px solid var(--color-ambar);
-  border-radius: 999px;
-  color: var(--color-crema);
+  gap: 0.75rem;
+}
+
+.puntos {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 46px;
+  padding: 0 1rem;
+  border-radius: var(--radio-sm);
+  background: var(--color-ambar);
+  color: var(--color-negro);
+  font-weight: 600;
   text-decoration: none;
-  font-size: 0.9rem;
   white-space: nowrap;
   transition: background 0.2s;
 }
 
-.badge:hover {
-  background: rgb(224 165 38 / 0.15);
+.puntos:hover {
+  background: #e9a01c;
 }
 
-.badgePuntos {
+.puntosValor {
+  font-size: 1.1rem;
   font-weight: 800;
-  color: var(--color-ambar);
 }
 
-.badgeRango {
-  opacity: 0.9;
+.puntosTexto {
+  font-size: 0.85rem;
 }
 
 .hamburguesa {
   display: none;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
-  padding: 0.5rem;
-  background: none;
+  width: 46px;
+  height: 46px;
+  padding: 0 10px;
   border: none;
+  border-radius: var(--radio-sm);
+  background: transparent;
   cursor: pointer;
 }
 
 .hamburguesa span {
   display: block;
-  width: 24px;
-  height: 3px;
+  height: 4px;
   border-radius: 2px;
-  background: var(--color-crema);
+  background: var(--color-azul);
 }
 
-@media (max-width: 920px) {
+/* ---------- Nivel 2 ---------- */
+.franja {
+  border-bottom: 2px solid var(--color-ambar);
+  background: var(--color-pizarra);
+}
+
+.franjaInterior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 52px;
+}
+
+.beneficios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.franjaBoton {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-ambar-suave);
+  border-radius: var(--radio-sm);
+  background: var(--color-negro);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+
+.franjaBoton:hover {
+  border-color: var(--color-ambar);
+}
+
+/* ---------- Nivel 3 ---------- */
+.nav {
+  padding: 0.85rem 0 1rem;
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 auto;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-ambar-suave);
+  border-radius: 5px;
+  background: var(--color-negro-2);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.enlace:hover {
+  border-color: var(--color-ambar);
+}
+
+.activo {
+  border-color: var(--color-ambar);
+  background: var(--color-ambar);
+  color: var(--color-negro);
+  font-weight: 700;
+}
+
+.rangoMovil {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .superior {
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+
+  .buscador {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+  }
+
   .hamburguesa {
     display: flex;
   }
 
-  .menu {
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem 1.25rem;
-    background: var(--color-madera);
-    box-shadow: 0 8px 16px rgb(0 0 0 / 0.25);
+  .beneficios li:not(:first-child) {
     display: none;
   }
 
+  .nav {
+    display: none;
+    padding: 0.5rem 0 1rem;
+  }
+
   .abierto {
-    display: flex;
+    display: block;
   }
 
   .enlaces {
     flex-direction: column;
   }
 
-  .badge {
-    justify-content: center;
+  .enlace {
+    display: flex;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .rangoMovil {
+    display: block;
+    padding: 0.5rem 0.25rem 0;
+    color: var(--color-ambar);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 420px) {
+  .superior {
+    gap: 0.75rem;
+  }
+
+  .marcaTexto {
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .acciones {
+    gap: 0.25rem;
+  }
+
+  .puntos {
+    padding: 0 0.7rem;
+  }
+
+  .puntosTexto {
+    display: none;
+  }
+
+  .hamburguesa {
+    width: 42px;
+    padding: 0 8px;
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+    font-size: 1.4rem;
+  }
+
+  .buscador button {
+    padding: 0 1.1rem;
   }
 }

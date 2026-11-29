@@ -1,45 +1,122 @@
 .hero {
-  padding: 5rem 0 4.5rem;
+  padding: 3.5rem 0 4rem;
   background:
-    radial-gradient(circle at 85% 20%, rgb(224 165 38 / 0.25), transparent 45%),
-    linear-gradient(135deg, var(--color-madera) 0%, var(--color-madera-oscura) 100%);
-  color: var(--color-crema);
-  text-align: center;
+    radial-gradient(circle at 85% 30%, rgb(249 178 51 / 0.18), transparent 40%),
+    var(--color-negro);
+  color: #fff;
 }
 
-.eyebrow {
-  margin: 0 0 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-ambar);
+.heroInterior {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 2rem;
 }
 
 .titulo {
-  margin: 0 auto 1rem;
-  max-width: 16ch;
-  font-family: var(--fuente-titulos);
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  line-height: 1.1;
+  margin: 1rem 0;
+  max-width: 18ch;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: #fff;
+}
+
+.titulo span {
+  color: var(--color-ambar);
 }
 
 .subtitulo {
-  margin: 0 auto 2rem;
-  max-width: 55ch;
-  font-size: 1.15rem;
-  opacity: 0.9;
+  margin: 0 0 2rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  color: #c9ced6;
 }
 
 .acciones {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  gap: 0.75rem;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
+  max-width: 300px;
+  justify-self: center;
+}
+
+.dados span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-ambar-suave);
+  border-radius: 18px;
+  background: var(--color-negro-2);
+  font-size: 3.2rem;
+}
+
+.dados span:nth-child(1),
+.dados span:nth-child(4) {
+  background: var(--color-ambar);
+  transform: rotate(-6deg);
+}
+
+.dados span:nth-child(2) {
+  transform: rotate(5deg);
+}
+
+.tituloSeccion {
+  margin: 1.5rem 0 1rem;
+  font-size: 1.4rem;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0 0 2.5rem;
+  padding: 0;
+}
+
+.categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.1rem 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-gris);
+  color: var(--color-titulo);
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.categoria:hover {
+  border-color: var(--color-ambar);
+  transform: translateY(-2px);
+}
+
+.categoriaIcono {
+  font-size: 2rem;
+}
+
+.destacados {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
 .destacado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+}
+
+.destacado p {
+  flex: 1;
+  margin: 0 0 1.25rem;
 }
 
 .destacadoIcono {
@@ -48,25 +125,19 @@
 
 .destacadoTitulo {
   margin: 0.5rem 0;
-  font-family: var(--fuente-titulos);
-  font-size: 1.3rem;
-  color: var(--color-madera);
+  font-size: 1.1rem;
 }
 
-.enlace {
-  font-weight: 700;
-  color: var(--color-ambar-oscuro);
-  text-decoration: none;
-}
-
-.enlace:hover {
-  text-decoration: underline;
+.franjaInfo {
+  padding: 3rem 0;
+  border-top: 1px solid var(--color-borde);
+  background: var(--color-gris);
 }
 
 .info {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .tabla {
@@ -77,22 +148,43 @@
 .tabla th,
 .tabla td {
   padding: 0.6rem 0;
-  border-bottom: 1px dashed var(--color-borde);
+  border-bottom: 1px solid var(--color-borde-suave);
   text-align: left;
 }
 
 .tabla th {
-  font-weight: 700;
   padding-right: 1rem;
+  font-weight: 700;
+  color: var(--color-titulo);
 }
 
 .direccion {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   font-style: normal;
   font-weight: 600;
   line-height: 1.7;
+  color: var(--color-titulo);
 }
 
-.gamificacion ul {
-  padding-left: 1.2rem;
+.nota {
+  margin: 0 0 1rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .heroInterior {
+    grid-template-columns: 1fr;
+  }
+
+  .dados {
+    display: none;
+  }
 }

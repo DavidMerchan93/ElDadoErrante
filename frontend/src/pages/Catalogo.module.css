@@ -1,43 +1,71 @@
-.filtros {
+.layout {
   display: grid;
-  grid-template-columns: 2fr 1fr auto auto;
-  align-items: end;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: 240px 1fr;
+  align-items: start;
+  gap: 2rem;
 }
 
-.filtros :global(.campo) {
-  margin: 0;
+.filtros {
+  position: sticky;
+  top: 1rem;
 }
 
-.check {
+.grupo {
+  margin: 0 0 1.5rem;
+  padding: 0 0 1.25rem;
+  border: none;
+  border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.grupoTitulo {
+  display: block;
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+}
+
+.opcion {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  font-weight: 600;
-  white-space: nowrap;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  font-size: 0.92rem;
   cursor: pointer;
 }
 
-.check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--color-madera);
+.opcion input {
+  width: 16px;
+  height: 16px;
 }
 
 .resultados {
   margin: 0 0 1rem;
-  font-weight: 600;
-  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  color: var(--color-texto);
 }
 
-@media (max-width: 760px) {
-  .filtros {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
   }
 
-  .filtros > :first-child {
-    grid-column: 1 / -1;
+  .filtros {
+    position: static;
+    padding: 1.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    background: var(--color-gris);
+  }
+
+  .filtros fieldset:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .filtros fieldset:first-of-type legend {
+    width: 100%;
   }
 }

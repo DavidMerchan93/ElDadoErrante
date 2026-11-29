@@ -2,6 +2,7 @@ import { useContext, useEffect, useReducer, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import axiosClient, { obtenerMensajeError } from '../api/axiosClient';
 import Alert from '../components/Alert';
+import PageHeader from '../components/PageHeader';
 import { UserContext } from '../context/UserContext';
 import { ACCIONES, estadoInicialReservas, reservasReducer } from '../reducers/reservasReducer';
 import { PUNTOS } from '../utils/rangos';
@@ -132,12 +133,10 @@ function Reservas() {
 
   return (
     <section className="container seccion">
-      <header className="encabezado-pagina">
-        <h1>Reservas</h1>
-        <p>
-          Aparta tu mesa y gana <strong>+{PUNTOS.RESERVA} puntos</strong> por cada reserva.
-        </p>
-      </header>
+      <PageHeader icono="📅" titulo="Reservas de mesa" migas="Reservas">
+        Aparta tu mesa, elige el juego con el que quieres empezar y gana{' '}
+        <strong>+{PUNTOS.RESERVA} puntos</strong> por cada reserva.
+      </PageHeader>
 
       <div className={styles.alertas}>
         <Alert tipo="exito" onCerrar={() => setMensaje('')}>{mensaje}</Alert>
