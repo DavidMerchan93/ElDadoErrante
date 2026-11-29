@@ -61,6 +61,23 @@ app.get('/', (req, res) => {
   });
 });
 
+// Índice de la API: evita un 404 al abrir /api directamente.
+app.get('/api', (req, res) => {
+  res.json({
+    mensaje: 'API REST de El Dado Errante',
+    documentacion: '/api-docs',
+    endpoints: [
+      'GET    /api/juegos?categoria=Estrategia',
+      'GET    /api/menu',
+      'GET    /api/reservas',
+      'POST   /api/reservas',
+      'DELETE /api/reservas/:id',
+      'GET    /api/usuarios/:id',
+      'POST   /api/newsletter',
+    ],
+  });
+});
+
 app.use('/api/juegos', juegosRoutes);
 app.use('/api/menu', menuRoutes);
 app.use('/api/reservas', reservasRoutes);

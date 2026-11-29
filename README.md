@@ -91,6 +91,6 @@ Para apuntar a otro backend, copia `frontend/.env.example` a `frontend/.env` y a
 
 ## Enlaces de despliegue
 
-- Frontend: _pendiente_
-- Backend: _pendiente_
-- Swagger: _pendiente_
+- Frontend: https://el-dado-errante-web.vercel.app/
+- Backend (API): https://el-dado-errante.vercel.app/api/juegos
+- Swagger: https://el-dado-errante.vercel.app/api-docs
