@@ -1,0 +1,98 @@
+.hero {
+  padding: 5rem 0 4.5rem;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(224 165 38 / 0.25), transparent 45%),
+    linear-gradient(135deg, var(--color-madera) 0%, var(--color-madera-oscura) 100%);
+  color: var(--color-crema);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-ambar);
+}
+
+.titulo {
+  margin: 0 auto 1rem;
+  max-width: 16ch;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.subtitulo {
+  margin: 0 auto 2rem;
+  max-width: 55ch;
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.destacado {
+  text-align: center;
+}
+
+.destacadoIcono {
+  font-size: 2.5rem;
+}
+
+.destacadoTitulo {
+  margin: 0.5rem 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  color: var(--color-madera);
+}
+
+.enlace {
+  font-weight: 700;
+  color: var(--color-ambar-oscuro);
+  text-decoration: none;
+}
+
+.enlace:hover {
+  text-decoration: underline;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--color-borde);
+  text-align: left;
+}
+
+.tabla th {
+  font-weight: 700;
+  padding-right: 1rem;
+}
+
+.direccion {
+  margin-bottom: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.gamificacion ul {
+  padding-left: 1.2rem;
+}

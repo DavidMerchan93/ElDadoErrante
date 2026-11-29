@@ -1,0 +1,51 @@
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.titulo {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-ambar);
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  color: var(--color-madera);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item + .item {
+  margin-top: 1rem;
+}
+
+.linea {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.nombre {
+  font-weight: 700;
+}
+
+.puntos {
+  flex: 1;
+  border-bottom: 2px dotted var(--color-borde);
+}
+
+.precio {
+  font-weight: 800;
+  color: var(--color-ambar-oscuro);
+  white-space: nowrap;
+}
+
+.descripcion {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-texto-suave);
+}

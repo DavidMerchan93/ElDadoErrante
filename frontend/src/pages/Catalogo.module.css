@@ -1,0 +1,43 @@
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto auto;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filtros :global(.campo) {
+  margin: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-madera);
+}
+
+.resultados {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+@media (max-width: 760px) {
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtros > :first-child {
+    grid-column: 1 / -1;
+  }
+}

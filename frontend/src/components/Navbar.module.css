@@ -1,0 +1,146 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-madera);
+  color: var(--color-crema);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-crema);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo {
+  font-size: 1.6rem;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.enlaces {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.enlace {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio-sm);
+  color: var(--color-crema);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.enlace:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.activo {
+  background: var(--color-ambar);
+  color: var(--color-madera-oscura);
+}
+
+.activo:hover {
+  background: var(--color-ambar);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--color-ambar);
+  border-radius: 999px;
+  color: var(--color-crema);
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.badge:hover {
+  background: rgb(224 165 38 / 0.15);
+}
+
+.badgePuntos {
+  font-weight: 800;
+  color: var(--color-ambar);
+}
+
+.badgeRango {
+  opacity: 0.9;
+}
+
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-crema);
+}
+
+@media (max-width: 920px) {
+  .hamburguesa {
+    display: flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 1.25rem;
+    background: var(--color-madera);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 0.25);
+    display: none;
+  }
+
+  .abierto {
+    display: flex;
+  }
+
+  .enlaces {
+    flex-direction: column;
+  }
+
+  .badge {
+    justify-content: center;
+  }
+}
